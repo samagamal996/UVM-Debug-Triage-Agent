@@ -1,0 +1,5 @@
+anthropic
+streamlit
+pydantic
+chromadb
+python-dotenv
