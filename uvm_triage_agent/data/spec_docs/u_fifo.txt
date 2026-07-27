@@ -1,0 +1,21 @@
+Module: u_fifo (u_ctrl)
+Hierarchy: tb.dut.u_fifo.u_ctrl
+
+Description:
+The FIFO controller manages a 16-entry circular buffer used to stage transactions
+between the input agent and downstream consumers. It maintains a write pointer
+(wr_ptr) and read pointer (rd_ptr), both of which wrap around modulo the FIFO depth.
+
+Guarantees:
+- wr_ptr must never advance past (depth - 1) without the "full" flag being asserted
+  and write requests being stalled.
+- Before any write, the controller must check the full flag; writing while full
+  causes the write pointer to silently wrap and overwrite unread data.
+- rd_ptr must never read a slot that has not yet been written (uninitialized read).
+
+Known risk area:
+The full-flag check was historically a common source of off-by-one bugs, since
+wr_ptr == depth is a valid "just became full" state but wr_ptr > depth-1 indicates
+an overflow that occurred without stalling. If a downstream module reads a slot
+that was overwritten mid-cycle, it will see stale or zeroed data rather than the
+originally written value.

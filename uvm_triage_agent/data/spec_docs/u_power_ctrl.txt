@@ -1,0 +1,16 @@
+Module: u_power_ctrl (u_clk_gate)
+Hierarchy: tb.dut.u_power_ctrl.u_clk_gate
+
+Description:
+The clock gating controller manages PLL lock acquisition and gates the core clock
+domain until a stable lock signal is confirmed, to save power during idle periods.
+
+Guarantees:
+- PLL lock must be acquired within 3000ns of a wake request; the wait_for_clock_stable
+  check times out and flags an error if this bound is exceeded.
+
+Known risk area:
+This module is entirely independent of the FIFO/arbiter/consumer/scoreboard data
+path. It shares no signals or hierarchy with u_fifo, u_arbiter, or u_consumer.
+Timeout failures here indicate a clocking/power-sequencing issue and should not
+be correlated with data-path assertion failures elsewhere in the DUT.

@@ -6,7 +6,7 @@
 
 | Field            | Value                                |
 | ---------------- | ------------------------------------ |
-| Full Name        | Sama Gamal                           |
+| Full Name        | Sama Gamal          |
 | Project Name     | UVM Debug Triage Agent               |
 | GitHub Username  | samagamal996                         |
 | Challenge Batch  | June–July 2026                       |

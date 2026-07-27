@@ -1,0 +1,17 @@
+Module: u_consumer
+Hierarchy: tb.dut.u_consumer
+
+Description:
+The consumer module reads finalized transactions from the FIFO/arbiter path and
+forwards them to the scoreboard-visible output interface for checking.
+
+Guarantees:
+- Data read by the consumer must match the data originally written into the FIFO
+  for that transaction index.
+- The consumer performs no independent validation of FIFO pointer state; it trusts
+  that any data presented to it has been correctly written and is not stale.
+
+Known risk area:
+A mismatch between expected and actual data at the consumer is almost always
+caused by an upstream write/read pointer issue in u_fifo.u_ctrl (e.g., wraparound
+overwriting a slot before it was read), not a bug in the consumer's own read logic.

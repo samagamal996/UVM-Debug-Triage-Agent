@@ -1,0 +1,30 @@
+UVM_INFO @ 0: reporter [RNTST] Running test fifo_arbiter_regression_test...
+UVM_INFO testbench_top.sv(45) @ 0: uvm_test_top [TOPOLOGY] Testbench topology built successfully
+UVM_INFO testbench_top.sv(52) @ 0: uvm_test_top [CONFIG] Starting run_phase
+UVM_INFO env_pkg.sv(120) @ 0: uvm_test_top.tb.env [SEQ_START] Starting traffic_gen_sequence on tb.env.agent.sequencer
+
+UVM_INFO fifo_ctrl.sv(88) @ 100: uvm_test_top.tb.dut.u_fifo.u_ctrl [FIFO_STATUS] FIFO depth=16, initial wr_ptr=0, rd_ptr=0
+
+UVM_INFO monitor.sv(60) @ 350: uvm_test_top.tb.env.monitor [TXN] Transaction observed: addr=0x1A2, data=0xDEAD_BEEF
+UVM_INFO monitor.sv(60) @ 620: uvm_test_top.tb.env.monitor [TXN] Transaction observed: addr=0x1A3, data=0xCAFE_BABE
+UVM_INFO monitor.sv(60) @ 900: uvm_test_top.tb.env.monitor [TXN] Transaction observed: addr=0x1A4, data=0xFEED_FACE
+
+UVM_ERROR fifo_ctrl.sv(142) @ 1200: uvm_test_top.tb.dut.u_fifo.u_ctrl [ASSERTION_FAILURE] assert_no_overflow: wr_ptr (16) exceeded FIFO depth (16) - write occurred without checking full flag
+
+UVM_ERROR arbiter.sv(76) @ 1225: uvm_test_top.tb.dut.u_arbiter [ASSERTION_FAILURE] assert_valid_grant_data: grant issued for req[2] but corresponding data bus held invalid/undefined value (0xXXXXXXXX)
+
+UVM_ERROR consumer.sv(54) @ 1260: uvm_test_top.tb.dut.u_consumer [DATA_MISMATCH] Expected data 0xFEED_FACE at read index 15, got 0x0000_0000 (uninitialized read from wrapped-around FIFO slot)
+
+UVM_ERROR scoreboard.sv(210) @ 1310: uvm_test_top.tb.env.scoreboard [SB_MISMATCH] Transaction mismatch: expected addr=0x1A4 data=0xFEED_FACE, actual addr=0x1A4 data=0x0000_0000
+
+UVM_INFO monitor.sv(60) @ 2000: uvm_test_top.tb.env.monitor [TXN] Transaction observed: addr=0x1B0, data=0x1111_2222
+UVM_INFO monitor.sv(60) @ 2400: uvm_test_top.tb.env.monitor [TXN] Transaction observed: addr=0x1B1, data=0x3333_4444
+
+UVM_ERROR clk_gate.sv(33) @ 5000: uvm_test_top.tb.dut.u_power_ctrl.u_clk_gate [TIMEOUT] wait_for_clock_stable: timeout waiting for PLL lock signal after 5000ns, expected within 3000ns
+
+UVM_INFO monitor.sv(60) @ 5400: uvm_test_top.tb.env.monitor [TXN] Transaction observed: addr=0x1C0, data=0x5555_6666
+
+UVM_FATAL testbench_top.sv(210) @ 6000: uvm_test_top [PHASE_TIMEOUT] run_phase objection never dropped, forcing test termination
+
+UVM_INFO reporter.sv(302) @ 6000: reporter [TEST_DONE] ** UVM TEST FAILED : fifo_arbiter_regression_test **
+UVM_INFO reporter.sv(310) @ 6000: reporter [SUMMARY] UVM_ERROR : 5, UVM_FATAL : 1, UVM_WARNING : 0

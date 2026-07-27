@@ -1,0 +1,17 @@
+Module: scoreboard
+Hierarchy: tb.env.scoreboard
+
+Description:
+The scoreboard is a verification-environment component (not part of the DUT) that
+compares expected transactions (from the input monitor) against actual transactions
+observed at the consumer output.
+
+Guarantees:
+- Reports a mismatch whenever actual data/address does not match the expected
+  reference model output for the same transaction.
+
+Known risk area:
+The scoreboard does not itself indicate where in the DUT a mismatch originated —
+it only confirms that *something* upstream produced incorrect data. Scoreboard
+mismatches should be correlated with DUT-side assertion failures (FIFO, arbiter,
+consumer) occurring at or before the same simulation time to identify root cause.

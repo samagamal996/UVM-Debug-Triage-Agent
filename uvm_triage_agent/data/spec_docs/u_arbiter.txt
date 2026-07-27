@@ -1,0 +1,20 @@
+Module: u_arbiter
+Hierarchy: tb.dut.u_arbiter
+
+Description:
+The arbiter selects which pending request (req[0..3]) is granted access to the
+shared data bus each cycle, using round-robin priority. It reads directly from
+the FIFO controller's output data lines.
+
+Guarantees:
+- A grant must only be issued when the corresponding data bus value is valid
+  (i.e., driven by a completed FIFO read, not undefined/X).
+- The arbiter itself does not generate data; it is a consumer of whatever the
+  FIFO controller currently presents on its output.
+
+Known risk area:
+If the FIFO controller has an internal pointer or overflow bug, the arbiter has
+no way to detect this locally — it will grant based on request validity alone
+and simply pass along whatever data the FIFO happens to be presenting, including
+corrupted or undefined values. Arbiter-level assertion failures involving invalid
+data are frequently a symptom of an upstream FIFO issue rather than an arbiter bug.
